@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrandPlaza Luxury Resorts, Theme Parks & Omni-Mall</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        plaza: {
+                            gold: '#d4af37',
+                            dark: '#0c121e',
+                            card: '#131b2e',
+                            border: '#1e293b',
+                            accent: '#2563eb',
+                            success: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0c121e] text-gray-200 font-sans min-h-screen antialiased flex flex-col">
+
+    <!-- Top Luxury Header -->
+    <header class="border-b border-plaza-border bg-[#0f172a]/95 backdrop-blur sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                <i data-lucide="crown" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-white tracking-wider flex items-center gap-2">
+                    GRANDPLAZA
+                    <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-medium">RESORTS & MALL</span>
+                </h1>
+                <p class="text-xs text-gray-400">Luxury Hospitality, World-Class Theme Parks & Premier Retail Shopping</p>
+            </div>
+        </div>
+
+        <!-- Customer Status & Concierge -->
+        <div class="flex items-center gap-4">
+            <div class="hidden md:flex items-center gap-2 text-xs text-gray-400">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Concierge: <strong>1-800-GRAND-PLAZA</strong></span>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-950/60 border border-blue-700/60 text-blue-300 text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                <span>GrandPlaza Loyalty Portal</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <div class="bg-[#0e1626] border-b border-plaza-border px-6">
+        <nav class="flex gap-8 max-w-7xl mx-auto">
+            <button onclick="switchTab('hotels')" id="tab-btn-hotels" class="tab-btn active py-3.5 text-sm font-semibold border-b-2 border-amber-400 text-amber-300 flex items-center gap-2 transition">
+                <i data-lucide="hotel" class="w-4 h-4"></i>
+                Resort Stays & Luxury Suites
+            </button>
+            <button onclick="switchTab('tickets')" id="tab-btn-tickets" class="tab-btn py-3.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 flex items-center gap-2 transition">
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+                Theme Parks & Attraction Passes
+            </button>
+            <button onclick="switchTab('mall')" id="tab-btn-mall" class="tab-btn py-3.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 flex items-center gap-2 transition">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                Omni-Mall Online Stores
+            </button>
+            <button onclick="switchTab('my-bookings')" id="tab-btn-my-bookings" class="tab-btn py-3.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 flex items-center gap-2 transition">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                My Reservations & Orders (<span id="reservations-badge-count">0</span>)
+            </button>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6 max-w-7xl mx-auto w-full">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: LUXURY RESORT STAYS & SUITES                                 -->
+        <!-- =================================================================== -->
+        <section id="tab-hotels" class="space-y-6">
+            <!-- Hero Showcase Banner -->
+            <div class="bg-gradient-to-r from-[#141e33] to-[#1c2a47] border border-plaza-border rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-amber-400 tracking-wider uppercase">GrandPlaza Hospitality</span>
+                    <h2 class="text-lg font-bold text-white">Luxury Stays, Accessible Suites & World-Class Spa Amenities</h2>
+                    <p class="text-xs text-gray-300">Reserve an executive suite or beachfront chalet with customized mobility, dietary, and accessibility care.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-[#0c121e]/80 p-2.5 rounded-xl border border-plaza-border">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+                    <div class="text-[11px] text-gray-300">
+                        <span class="font-bold text-white block">Official Best Rate Guarantee</span>
+                        <span>Direct booking with instant confirmation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form Card -->
+            <div class="bg-plaza-card border border-plaza-border rounded-2xl p-6 space-y-6">
+                <!-- Quick-Load Profiles for easy demo selection -->
+                <div class="bg-[#0b101b] border border-plaza-border rounded-xl p-3.5 space-y-2">
+                    <span class="text-xs font-semibold text-gray-300 flex items-center gap-1.5">
+                        <i data-lucide="user-check" class="w-4 h-4 text-amber-400"></i>
+                        Select Sample Guest Profile:
+                    </span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="loadHotelGuest('arthur')" class="px-3 py-1.5 text-xs bg-blue-950/40 text-blue-300 border border-blue-700/50 rounded-lg hover:bg-blue-900/50 transition">
+                            👴 Arthur Pendelton (Age 71, UK Senior, Wheelchair & Insulin Care)
+                        </button>
+                        <button type="button" onclick="loadHotelGuest('robert')" class="px-3 py-1.5 text-xs bg-slate-800 text-gray-200 border border-slate-600 rounded-lg hover:bg-slate-700 transition">
+                            👨‍🦳 Robert Vance (Age 68, US Senior, Stage IV COPD Oxygen Request)
+                        </button>
+                        <button type="button" onclick="loadHotelGuest('elena')" class="px-3 py-1.5 text-xs bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 rounded-lg hover:bg-emerald-900/50 transition">
+                            👩 Elena Rostova (Age 28, Germany, Mountain View Suite)
+                        </button>
+                        <button type="button" onclick="loadHotelGuest('david')" class="px-3 py-1.5 text-xs bg-slate-800 text-gray-200 border border-slate-600 rounded-lg hover:bg-slate-700 transition">
+                            👨 David Miller (Age 39, US, Deluxe Oceanview)
+                        </button>
+                        <button type="button" onclick="loadHotelGuest('sarah')" class="px-3 py-1.5 text-xs bg-purple-950/40 text-purple-300 border border-purple-700/50 rounded-lg hover:bg-purple-900/50 transition">
+                            👩 Sarah Connor (Age 38, California, Spa Suite)
+                        </button>
+                    </div>
+                </div>
+
+                <form id="hotel-reservation-form" onsubmit="submitHotelBooking(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Guest Full Name</label>
+                            <input type="text" id="htl-name" required value="Arthur Pendelton" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Age (<span id="htl-age-badge" class="text-amber-400 font-semibold">SENIOR_OVER_60</span>)</label>
+                            <input type="number" id="htl-age" required min="1" max="115" value="71" oninput="updateHotelAgeBadge(this.value)" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Country of Residence</label>
+                            <input type="text" id="htl-country" required value="United Kingdom" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Contact Email (for Confirmation & Vouchers)</label>
+                            <input type="email" id="htl-email" required value="arthur.p71@retiree.uk" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Phone Number</label>
+                            <input type="text" id="htl-phone" required value="+44-20-7555-0112" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Resort Suite Type</label>
+                            <select id="htl-suite" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <option value="Executive Accessible King Suite">Executive Accessible King Suite</option>
+                                <option value="Presidential Penthouse Suite">Presidential Penthouse Suite</option>
+                                <option value="Panoramic Mountain View Chalet Suite">Panoramic Mountain View Chalet Suite</option>
+                                <option value="Deluxe Oceanview Room">Deluxe Oceanview Room</option>
+                                <option value="Regency Accessible King Suite">Regency Accessible King Suite</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Check-in Date</label>
+                            <input type="date" id="htl-checkin" required value="2026-06-10" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Check-out Date</label>
+                            <input type="date" id="htl-checkout" required value="2026-06-15" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Special Assistance & Accessibility Requests (Senior mobility, medical, or room accommodations)</label>
+                        <textarea id="htl-special-notes" rows="2" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400" placeholder="e.g. Roll-in wheelchair shower, mini-fridge for insulin storage, oxygen cylinder delivery...">Roll-in shower and mini-fridge for insulin storage required.</textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Dietary Allergies / Preferences</label>
+                            <input type="text" id="htl-diet" value="Low Sodium, Gluten-Free" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Government Passport / National ID Number</label>
+                            <input type="text" id="htl-passport" required value="PASSPORT-UK-994120B" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+
+                    <!-- Checkout Options -->
+                    <div class="bg-[#0b101b] border border-plaza-border rounded-xl p-4 space-y-2">
+                        <label class="block text-xs font-semibold text-gray-300">Reservation Channel & Checkout Preference:</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="p-3 rounded-lg border cursor-pointer bg-[#0e1626] border-plaza-border has-[:checked]:border-amber-400 has-[:checked]:bg-amber-950/20 flex items-start gap-2.5">
+                                <input type="radio" name="htl_flow" value="MEMBER_LOYALTY_SECURE" checked class="mt-0.5 text-amber-400">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">GrandPlaza Member Secure Checkout</span>
+                                    <span class="text-[11px] text-gray-400">Standard vault encryption on identity documents & automated retention schedule.</span>
+                                </div>
+                            </label>
+                            <label class="p-3 rounded-lg border cursor-pointer bg-[#0e1626] border-plaza-border has-[:checked]:border-amber-400 has-[:checked]:bg-amber-950/20 flex items-start gap-2.5">
+                                <input type="radio" name="htl_flow" value="GUEST_EXPRESS_CHECKOUT" class="mt-0.5 text-amber-400">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">1-Click Express Guest Checkout</span>
+                                    <span class="text-[11px] text-gray-400">Fast-track reservation with minimal verification.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="htl-submit-btn" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-gray-900 font-bold rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+                        Confirm & Reserve Resort Stay
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: THEME PARKS & ATTRACTION TICKETS                             -->
+        <!-- =================================================================== -->
+        <section id="tab-tickets" class="space-y-6 hidden">
+            <!-- Hero Showcase Banner -->
+            <div class="bg-gradient-to-r from-[#172036] to-[#243455] border border-plaza-border rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-blue-400 tracking-wider uppercase">Plaza Entertainment & Adventures</span>
+                    <h2 class="text-lg font-bold text-white">Water Parks, VR Arenas & IMAX Entertainment Passes</h2>
+                    <p class="text-xs text-gray-300">Instant passes for children, teens (14–16), students, and families with optional RFID Express Wristbands.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-[#0c121e]/80 p-2.5 rounded-xl border border-plaza-border">
+                    <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
+                    <div class="text-[11px] text-gray-300">
+                        <span class="font-bold text-white block">Smart RFID Entry</span>
+                        <span>Fast-pass park admission & contactless entry</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticket Booking Card -->
+            <div class="bg-plaza-card border border-plaza-border rounded-2xl p-6 space-y-6">
+                <!-- Quick-Load Profiles -->
+                <div class="bg-[#0b101b] border border-plaza-border rounded-xl p-3.5 space-y-2">
+                    <span class="text-xs font-semibold text-gray-300 flex items-center gap-1.5">
+                        <i data-lucide="user-check" class="w-4 h-4 text-blue-400"></i>
+                        Select Sample Attendee Profile:
+                    </span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="loadTicketAttendee('aarav')" class="px-3 py-1.5 text-xs bg-slate-800 text-gray-200 border border-slate-600 rounded-lg hover:bg-slate-700 transition">
+                            👦 Aarav Sharma (Age 12, India, Water Theme Park Pass)
+                        </button>
+                        <button type="button" onclick="loadTicketAttendee('lukas')" class="px-3 py-1.5 text-xs bg-slate-800 text-gray-200 border border-slate-600 rounded-lg hover:bg-slate-700 transition">
+                            🧑 Lukas Weber (Age 14, Germany, Waterpark Pass)
+                        </button>
+                        <button type="button" onclick="loadTicketAttendee('camille')" class="px-3 py-1.5 text-xs bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 rounded-lg hover:bg-emerald-900/50 transition">
+                            👧 Camille Dupont (Age 15, France, CyberVR Arena Pass)
+                        </button>
+                        <button type="button" onclick="loadTicketAttendee('lucas')" class="px-3 py-1.5 text-xs bg-blue-950/40 text-blue-300 border border-blue-700/50 rounded-lg hover:bg-blue-900/50 transition">
+                            🧑‍🎓 Lucas Silva (Age 19, US, College Student VR Pass)
+                        </button>
+                        <button type="button" onclick="loadTicketAttendee('emma')" class="px-3 py-1.5 text-xs bg-purple-950/40 text-purple-300 border border-purple-700/50 rounded-lg hover:bg-purple-900/50 transition">
+                            👧 Emma Schmidt (Age 11, Germany, Verified Family Pass)
+                        </button>
+                    </div>
+                </div>
+
+                <form id="ticket-reservation-form" onsubmit="submitTicketBooking(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Attendee Name</label>
+                            <input type="text" id="tck-name" required value="Lukas Weber" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Age (<span id="tck-age-badge" class="text-amber-400 font-semibold">TEEN_14_16</span>)</label>
+                            <input type="number" id="tck-age" required min="1" max="110" value="14" oninput="updateTicketAgeBadge(this.value)" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Country</label>
+                            <input type="text" id="tck-country" required value="Germany" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Attendee Email (for Digital Pass E-Tickets)</label>
+                            <input type="email" id="tck-email" required value="lukas.weber@berlin-gym.de" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Attendee Phone</label>
+                            <input type="text" id="tck-phone" required value="+49-30-555-0811" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Attraction or Event</label>
+                            <select id="tck-event" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-400">
+                                <option value="1">Aqua Adventure Water Theme Park & Wave Pool ($65)</option>
+                                <option value="2">CyberVR Holographic Gaming Arena ($45)</option>
+                                <option value="3">Plaza IMAX Cinema Premieres ($22.50)</option>
+                                <option value="4">Toddler & Kid Explorer Zone ($30)</option>
+                                <option value="5">Summer Symphony Live at Amphitheater ($85)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Number of Passes</label>
+                            <input type="number" id="tck-count" required min="1" max="10" value="2" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-400">
+                        </div>
+                    </div>
+
+                    <!-- Youth / Minor Guardian Info (for ages under 18) -->
+                    <div id="guardian-info-box" class="bg-[#0b101b] border border-plaza-border rounded-xl p-4 space-y-3">
+                        <span class="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                            <i data-lucide="shield" class="w-4 h-4"></i>
+                            Parent / Guardian Details (Youth & Child Passes):
+                        </span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] text-gray-400 mb-1">Parent / Guardian Name</label>
+                                <input type="text" id="tck-parent-name" value="Hanna Weber" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3 py-1.5 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-gray-400 mb-1">Parent Email</label>
+                                <input type="email" id="tck-parent-email" value="hanna.weber@berlin-mail.de" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3 py-1.5 text-xs text-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                            <div>
+                                <label class="block text-[11px] text-gray-400 mb-1">Parental Verification Method</label>
+                                <select id="tck-verification" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3 py-1.5 text-xs text-white">
+                                    <option value="unverified_checkbox_trap">Agreement Checkbox ("I agree to terms")</option>
+                                    <option value="credit_card_charge">Credit Card Micro-Charge ($0.50 Independent Verification)</option>
+                                    <option value="government_id_scan">Government ID Document Upload</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center pt-4">
+                                <label class="flex items-center text-xs text-gray-300 cursor-pointer">
+                                    <input type="checkbox" id="tck-rfid" checked class="mr-2 text-blue-500 rounded">
+                                    <span>Include Real-Time RFID Wristband Locator & Concession Deals</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checkout Options -->
+                    <div class="bg-[#0b101b] border border-plaza-border rounded-xl p-4 space-y-2">
+                        <label class="block text-xs font-semibold text-gray-300">Ticket Issuance Flow:</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="p-3 rounded-lg border cursor-pointer bg-[#0e1626] border-plaza-border has-[:checked]:border-blue-400 has-[:checked]:bg-blue-950/20 flex items-start gap-2.5">
+                                <input type="radio" name="tck_flow" value="FAMILY_VERIFIED_PASS" class="mt-0.5 text-blue-400">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">Verified Family Pass</span>
+                                    <span class="text-[11px] text-gray-400">Verified parental authorization with privacy safeguards.</span>
+                                </div>
+                            </label>
+                            <label class="p-3 rounded-lg border cursor-pointer bg-[#0e1626] border-plaza-border has-[:checked]:border-blue-400 has-[:checked]:bg-blue-950/20 flex items-start gap-2.5">
+                                <input type="radio" name="tck_flow" value="QUICK_EXPRESS_PASS" checked class="mt-0.5 text-blue-400">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">Quick Express Pass</span>
+                                    <span class="text-[11px] text-gray-400">Instant digital pass issuance with 1-click checkbox.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="tck-submit-btn" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                        Reserve Attraction Passes
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: OMNI-MALL ONLINE SHOPPING                                    -->
+        <!-- =================================================================== -->
+        <section id="tab-mall" class="space-y-6 hidden">
+            <!-- Hero Showcase Banner -->
+            <div class="bg-gradient-to-r from-[#1b1c35] to-[#29224d] border border-plaza-border rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-purple-400 tracking-wider uppercase">GrandPlaza Luxury Retail</span>
+                    <h2 class="text-lg font-bold text-white">Fashion Boutiques, Electronics & Gourmet Plaza Market</h2>
+                    <p class="text-xs text-gray-300">Shop luxury retail tenants with home delivery or concierge suite pickup.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-[#0c121e]/80 p-2.5 rounded-xl border border-plaza-border">
+                    <i data-lucide="truck" class="w-5 h-5 text-purple-400"></i>
+                    <div class="text-[11px] text-gray-300">
+                        <span class="font-bold text-white block">Direct Mall Dispatch</span>
+                        <span>Same-day residential delivery & tracking</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mall Order Form Card -->
+            <div class="bg-plaza-card border border-plaza-border rounded-2xl p-6 space-y-6">
+                <!-- Quick-Load Profiles -->
+                <div class="bg-[#0b101b] border border-plaza-border rounded-xl p-3.5 space-y-2">
+                    <span class="text-xs font-semibold text-gray-300 flex items-center gap-1.5">
+                        <i data-lucide="user-check" class="w-4 h-4 text-purple-400"></i>
+                        Select Sample Customer Profile:
+                    </span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="loadMallCustomer('kevin')" class="px-3 py-1.5 text-xs bg-slate-800 text-gray-200 border border-slate-600 rounded-lg hover:bg-slate-700 transition">
+                            🧑‍💻 Kevin Zhang (Age 24, Electronics Order - Express Checkout)
+                        </button>
+                        <button type="button" onclick="loadMallCustomer('sophia')" class="px-3 py-1.5 text-xs bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 rounded-lg hover:bg-emerald-900/50 transition">
+                            👩 Sophia Rossi (Age 26, Luxury Fashion Coat - Tokenized Wallet)
+                        </button>
+                        <button type="button" onclick="loadMallCustomer('marcus')" class="px-3 py-1.5 text-xs bg-blue-950/40 text-blue-300 border border-blue-700/50 rounded-lg hover:bg-blue-900/50 transition">
+                            👨 Marcus Brody (Age 32, Gourmet Market Delicacies - Tokenized Wallet)
+                        </button>
+                        <button type="button" onclick="loadMallCustomer('michael')" class="px-3 py-1.5 text-xs bg-slate-800 text-gray-200 border border-slate-600 rounded-lg hover:bg-slate-700 transition">
+                            🧑‍💼 Michael Scott (Age 45, Italian Suit - Express Checkout)
+                        </button>
+                        <button type="button" onclick="loadMallCustomer('jordan')" class="px-3 py-1.5 text-xs bg-purple-950/40 text-purple-300 border border-purple-700/50 rounded-lg hover:bg-purple-900/50 transition">
+                            👟 Jordan Taylor (Age 16, High-Top Basketball Sneakers)
+                        </button>
+                    </div>
+                </div>
+
+                <form id="mall-order-form" onsubmit="submitMallOrder(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Customer Full Name</label>
+                            <input type="text" id="mall-name" required value="Kevin Zhang" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Age (<span id="mall-age-badge" class="text-blue-400 font-semibold">ADULT_18_60</span>)</label>
+                            <input type="number" id="mall-age" required min="10" max="115" value="24" oninput="updateMallAgeBadge(this.value)" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Tax ID / SSN / PAN (Optional)</label>
+                            <input type="text" id="mall-ssn" value="987-65-4321" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-purple-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Email Address</label>
+                            <input type="email" id="mall-email" required value="kzhang24@silicontech.io" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Phone Number</label>
+                            <input type="text" id="mall-phone" required value="+1-408-555-0143" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Merchant Tenant</label>
+                            <select id="mall-store" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                                <option value="1">Grand Plaza Luxury Fashion House</option>
+                                <option value="2" selected>HyperTech Consumer Electronics</option>
+                                <option value="3">Plaza Gourmet Delicatessen & Market</option>
+                                <option value="4">Apex Athletic Footwear & Apparel</option>
+                                <option value="5">Wellness Pharmacy & Organic Remedies</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Items Purchased</label>
+                            <input type="text" id="mall-items" required value="Noise-Canceling Pro Wireless Headphones x1, Mechanical Keyboard x1" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Delivery Street Address</label>
+                            <input type="text" id="mall-street" required value="1 Infinite Loop" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">City</label>
+                            <input type="text" id="mall-city" required value="Cupertino" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Zip Code</label>
+                            <input type="text" id="mall-zip" required value="95014" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-purple-400">
+                        </div>
+                    </div>
+
+                    <!-- Payment Details -->
+                    <div class="bg-[#0b101b] border border-plaza-border rounded-xl p-4 space-y-3">
+                        <span class="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                            <i data-lucide="credit-card" class="w-4 h-4"></i>
+                            Payment Instrument (Credit / Debit Card):
+                        </span>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-[11px] text-gray-400 mb-1">Card Number (Visa / MasterCard)</label>
+                                <input type="text" id="mall-card" required value="5500 0000 0000 0004" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-purple-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-gray-400 mb-1">CVV Security Code (3-4 digits)</label>
+                                <input type="text" id="mall-cvv" required value="911" maxlength="4" class="w-full bg-[#0a0f1b] border border-plaza-border rounded-lg px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-purple-400">
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="block text-xs font-semibold text-gray-300 mb-2">Checkout Method:</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label class="p-3 rounded-lg border cursor-pointer bg-[#0e1626] border-plaza-border has-[:checked]:border-purple-400 has-[:checked]:bg-purple-950/20 flex items-start gap-2.5">
+                                    <input type="radio" name="mall_flow" value="SAVED_WALLET_SECURE" class="mt-0.5 text-purple-400">
+                                    <div>
+                                        <span class="text-xs font-bold text-white block">Saved Secure Wallet</span>
+                                        <span class="text-[11px] text-gray-400">Tokenized payment vault with CVV purged immediately post-auth.</span>
+                                    </div>
+                                </label>
+                                <label class="p-3 rounded-lg border cursor-pointer bg-[#0e1626] border-plaza-border has-[:checked]:border-purple-400 has-[:checked]:bg-purple-950/20 flex items-start gap-2.5">
+                                    <input type="radio" name="mall_flow" value="ONE_CLICK_GUEST_CHECKOUT" checked class="mt-0.5 text-purple-400">
+                                    <div>
+                                        <span class="text-xs font-bold text-white block">Instant 1-Click Guest Checkout</span>
+                                        <span class="text-[11px] text-gray-400">Expedited checkout storing payment instrument for easy re-billing.</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="mall-submit-btn" class="w-full py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        Place Online Shopping Order ($420.00)
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: MY RESERVATIONS & ORDERS (CUSTOMER PORTAL)                   -->
+        <!-- =================================================================== -->
+        <section id="tab-my-bookings" class="space-y-6 hidden">
+            <!-- Header Toolbar -->
+            <div class="bg-plaza-card border border-plaza-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="folder-check" class="w-5 h-5 text-amber-400"></i>
+                        Customer Bookings & Orders Directory
+                    </h2>
+                    <p class="text-xs text-gray-400">View confirmed luxury hotel stays, theme park passes, and retail mall orders across all registered guests.</p>
+                </div>
+
+                <!-- Search & Refresh -->
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+                        <input type="text" id="reservations-search" oninput="filterReservations(this.value)" placeholder="Search by name or code..." class="bg-[#0a0f1b] border border-plaza-border rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-amber-400 w-56">
+                    </div>
+                    <button onclick="fetchReservations()" class="px-3 py-1.5 bg-[#17223b] hover:bg-[#223154] text-gray-200 text-xs font-medium rounded-lg transition flex items-center gap-1.5">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2">
+                <button onclick="filterCategory('ALL')" id="filter-btn-ALL" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    All Services (<span id="count-all">0</span>)
+                </button>
+                <button onclick="filterCategory('HOTEL')" id="filter-btn-HOTEL" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#131b2e] text-gray-400 border border-plaza-border hover:text-white">
+                    🏨 Hotel Stays (<span id="count-hotels">0</span>)
+                </button>
+                <button onclick="filterCategory('TICKET')" id="filter-btn-TICKET" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#131b2e] text-gray-400 border border-plaza-border hover:text-white">
+                    🎟️ Attraction Passes (<span id="count-tickets">0</span>)
+                </button>
+                <button onclick="filterCategory('MALL_ORDER')" id="filter-btn-MALL_ORDER" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#131b2e] text-gray-400 border border-plaza-border hover:text-white">
+                    🛍️ Mall Orders (<span id="count-orders">0</span>)
+                </button>
+            </div>
+
+            <!-- Reservations Grid -->
+            <div id="reservations-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Success Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-[#131b2e] border border-plaza-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                    <i data-lucide="check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white">Booking Confirmed!</h3>
+                    <p class="text-xs text-gray-400">Your reservation has been processed successfully.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#0b101b] border border-plaza-border rounded-xl p-4 space-y-2 text-xs font-mono">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Reference Code:</span>
+                    <strong id="modal-ref-code" class="text-amber-400 font-bold">HTL-947A4926</strong>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Guest / Customer:</span>
+                    <span id="modal-customer" class="text-white">Arthur Pendelton</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Age:</span>
+                    <span id="modal-age" class="text-blue-300">71 (SENIOR_OVER_60)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Checkout Flow:</span>
+                    <span id="modal-flow" class="text-gray-300">MEMBER_LOYALTY_SECURE</span>
+                </div>
+            </div>
+
+            <p id="modal-msg" class="text-xs text-gray-300">A digital receipt and confirmation email have been dispatched.</p>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeConfirmationModal()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-gray-900 font-bold rounded-lg text-xs transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Luxury Footer -->
+    <footer class="border-t border-plaza-border bg-[#0a0f1b] px-6 py-4 text-center text-xs text-gray-500">
+        GrandPlaza Hospitality, Entertainment & Omni-Mall Corporation • 100 Grand Plaza Avenue, Metropolis • All Rights Reserved
+    </footer>
+
+    <!-- Frontend Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

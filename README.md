@@ -1,253 +1,93 @@
-# MySQL Database Seeding Suite
+# Nexus Omni-Channel Enterprise — Target Subject System Under DPIA Audit
 
-A complete, production-grade MySQL database seeding suite that creates a realistic **E-Commerce & Retail Management** database with **10 relational tables** and **1,405 records** (~1,000+ records) adhering to strict foreign key integrity and constraints.
+This repository contains the **target demonstration enterprise system and MySQL database** purpose-built to test and evaluate your **built-in DPIA platform** (`DPIA_PIA`).
 
----
-
-## Table of Contents
-- [Overview](#overview)
-- [Database Schema (10 Tables)](#database-schema-10-tables)
-- [Quick Start: Choose How to Run](#quick-start-choose-how-to-run)
-  - [Method 1: One-Click Direct SQL Importers (Zero Dependencies)](#method-1-one-click-direct-sql-importers-zero-dependencies)
-  - [Method 2: Multi-Environment Runner Scripts (Python + Fallback)](#method-2-multi-environment-runner-scripts-python--fallback)
-  - [Method 3: Manual SQL Import (Workbench / CLI / phpMyAdmin)](#method-3-manual-sql-import-workbench--cli--phpmyadmin)
-  - [Method 4: Python Seeder Script](#method-4-python-seeder-script)
-- [MySQL CLI Helper Shortcuts](#mysql-cli-helper-shortcuts)
-- [Configuration (.env)](#configuration-env)
-- [CLI Options](#cli-options)
-- [Live Database Verification](#live-database-verification)
-- [Troubleshooting](#troubleshooting)
+It presents the **worst-case adversarial privacy conditions** across global data protection acts (COPPA, GDPR, HIPAA, CCPA/CPRA, India DPDP Act 2023, and Brazil LGPD) to benchmark whether your DPIA scanner detects risks accurately, avoids false alarms, and catches covert violations.
 
 ---
 
-## Overview
-
-- **Database Name**: `ecommerce_seed_db` (configurable)
-- **Engine**: InnoDB
-- **Character Set**: `utf8mb4` | **Collation**: `utf8mb4_unicode_ci`
-- **Total Tables**: 10
-- **Total Seed Records**: 1,405 rows
-
----
-
-## Database Schema (10 Tables)
+## Architecture Overview
 
 ```
- departments (10)
-      │
-      ▼
-  categories (30) ──┐
-                    ▼
-  suppliers (25) ───► products (150) ◄──────┐
-                         ▲                  │
-                         │                  │
-  customers (150)        │                  │
-      │                  │                  │
-      ├──────────────────┼────────────► product_reviews (150)
-      ▼                  │
-  customer_addresses (180)                  │
-      │                  │                  │
-      ▼                  │                  │
-   orders (180) ─────────┼──────────────────┘
-      │                  │
-      ├──────────────────► order_items (350)
-      ▼
-   payments (180)
-```
-
-### Table Breakdown
-
-| # | Table Name | Purpose | Record Count |
-|---|---|---|---|
-| 1 | `departments` | Top-level store departments (Electronics, Apparel, etc.) | **10** |
-| 2 | `categories` | Sub-categories linked to departments | **30** |
-| 3 | `suppliers` | Global hardware, tech, and retail vendors | **25** |
-| 4 | `products` | Catalog items with SKU, price, cost, stock, and status | **150** |
-| 5 | `customers` | Customers with name, email, phone, gender, and birth date | **150** |
-| 6 | `customer_addresses` | Shipping and billing addresses linked to customers | **180** |
-| 7 | `orders` | Customer orders with status, total, tax, and shipping | **180** |
-| 8 | `order_items` | Individual line items linking orders to products | **350** |
-| 9 | `payments` | Transactions linked to orders with payment methods | **180** |
-| 10 | `product_reviews` | Customer ratings (1-5 stars), titles, and comments | **150** |
-| **TOTAL** | | | **1,405** |
-
----
-
-## Quick Start: Choose How to Run
-
-You can populate your MySQL database using whichever method best fits your environment:
-
-### Method 1: One-Click Direct SQL Importers (Zero Dependencies)
-
-The fastest and simplest way to import the database. Requires no Python packages and pipes [`seed_data.sql`](seed_data.sql) directly into MySQL:
-
-- **Windows**:
-  Double-click or run:
-  ```cmd
-  import_sql.bat
-  ```
-  *(Enter your MySQL root password when prompted)*
-
-- **Linux / macOS**:
-  ```bash
-  chmod +x import_sql.sh
-  ./import_sql.sh
-  ```
-
----
-
-### Method 2: Multi-Environment Runner Scripts (Python + Fallback)
-
-These scripts auto-detect Python, run [`seed.py`](seed.py) if available, or automatically fall back to the MySQL CLI:
-
-- **Windows (Command Prompt / Double-click)**:
-  ```cmd
-  run_seed.bat
-  ```
-- **Windows (PowerShell)**:
-  ```powershell
-  .\run_seed.ps1
-  ```
-  *(With custom credentials)*:
-  ```powershell
-  .\run_seed.ps1 -User root -Password "your_pass"
-  ```
-- **Linux / macOS (Bash)**:
-  ```bash
-  chmod +x run_seed.sh
-  ./run_seed.sh
-  ```
-
----
-
-### Method 3: Manual SQL Import (Workbench / CLI / phpMyAdmin)
-
-If you prefer to import manually using standard database tooling:
-
-#### Via MySQL Command Line:
-```bash
-mysql -u root -p < seed_data.sql
-```
-*(If your MySQL server runs on a custom host or port)*:
-```bash
-mysql -h 127.0.0.1 -P 3306 -u root -p < seed_data.sql
-```
-
-#### Via MySQL Workbench / DBeaver / HeidiSQL:
-1. Open MySQL Workbench and connect to your server.
-2. Go to **File** > **Open SQL Script...** and select [`seed_data.sql`](seed_data.sql).
-3. Click the **Execute** button (lightning bolt icon).
-
-#### Via phpMyAdmin:
-1. Open phpMyAdmin in your browser.
-2. Click on the **Import** tab.
-3. Choose file [`seed_data.sql`](seed_data.sql) and click **Go**.
-
----
-
-### Method 4: Python Seeder Script
-
-The Python script [`seed.py`](seed.py) provides advanced CLI capabilities:
-
-#### 1. Direct Seeding into MySQL
-Edit [`.env`](.env) with your MySQL credentials, or pass CLI flags:
-```bash
-python seed.py
-```
-Or with CLI arguments:
-```bash
-python seed.py --host 127.0.0.1 --port 3306 --user root --password your_password --database ecommerce_seed_db
-```
-
-#### 2. Regenerate Standalone SQL File Only
-```bash
-python seed.py --sql-only
-```
-
-#### 3. Verify Live MySQL Database Row Counts
-```bash
-python seed.py --verify-only
+┌─────────────────────────────────────────────────────────────┐
+│             YOUR BUILT-IN DPIA PLATFORM                     │
+│      (DPIA_PIA Backend :9005 & React Frontend :5173)         │
+│                                                             │
+│   • MySQL Storage Scanner (scanner/connectors/mysql.py)     │
+│   • AST Codebase Privacy Analyzer (compliance_rules.py)     │
+│   • RoPA Discovery & Technical Verification (CDD Engine)    │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+            Scans & Audits Target System (Read-Only)
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 TARGET SYSTEM UNDER AUDIT                   │
+│                                                             │
+│  📁 Database/ (Real MySQL DB: dpia_privacy_master_db)       │
+│     ├── 14 Relational Enterprise Tables                     │
+│     ├── Mathematically Valid Aadhaar (Dihedral Verhoeff)    │
+│     ├── Valid Credit Cards (ISO/IEC 7812 Luhn Algorithm)    │
+│     ├── Statutory Indian Income Tax PAN Cards               │
+│     ├── Child Voice Recordings & School Route GPS (No VPC)  │
+│     ├── Unencrypted Oncology Cancer PHI & Plaintext SSNs    │
+│     ├── 512-dim Facial Geometry Landmark Vectors            │
+│     └── Covert Telemetry Traps & Legal False-Positive Traps │
+│                                                             │
+│  📁 system/ (Target Omni-Channel Web Application & API)     │
+│     ├── Frontend UI (:8085): Interactive Ingestion Portal   │
+│     └── Backend (:8085): Business Services & AST Targets    │
+│         ├── Raw PII Logging (logger.info with SSN/Child)    │
+│         ├── Unauthenticated Endpoints (/patients, /children)│
+│         └── Direct Unencrypted Database INSERT Statements   │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## MySQL CLI Helper Shortcuts
+## How to Connect Your Built-In DPIA to This Target
 
-Convenience wrapper scripts are provided so you can run the MySQL CLI without having MySQL configured in your global system `PATH`:
+### 1. Database Scanning Connection
+In your DPIA interface (or via your DPIA's `MySQLConnector` / CDD connector), register the target MySQL database:
 
-- **Windows**:
-  ```cmd
-  mysql8 -u root -p
-  ```
-- **Linux / macOS**:
-  ```bash
-  chmod +x mysql8.sh
-  ./mysql8.sh -u root -p
-  ```
+| Setting | Value |
+| :--- | :--- |
+| **Host** | `127.0.0.1` |
+| **Port** | `3306` |
+| **Database** | `dpia_privacy_master_db` |
+| **Username** | `root` |
+| **Password** | `mysqlrootpassword` |
+| **Charset** | `utf8mb4` |
+
+### 2. Codebase AST Analysis
+In your DPIA codebase analyzer (`backend/scanner/codebase_analyzer.py`), set the scan target directory to:
+```
+c:\Users\arka paul\Documents\data privacy\seed\system
+```
+
+Your DPIA will test for:
+1. Raw PII logging calls (`logger.info`, `print`) containing sensitive tokens (`ssn`, `email`, `phone`, `password`, `child_name`).
+2. Unauthenticated endpoints exposing sensitive data (`/api/v1/patients/unencrypted`, `/api/v1/children/toy-stream`).
+3. Direct unmasked SQL writes (`INSERT INTO crm_customers_unmasked_leak ...`).
+4. Cryptographic protection detection on compliant routes (`encrypt_aes_gcm`).
 
 ---
 
-## Configuration (.env)
+## Ground-Truth Benchmark Matrix
 
-Connection parameters can be set in [`.env`](.env) (copied from [`.env.example`](.env.example)):
+Use this cheat sheet to evaluate the findings produced by your built-in DPIA platform:
 
-```ini
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=ecommerce_seed_db
-```
-
----
-
-## CLI Options
-
-```text
-usage: seed.py [-h] [--host HOST] [--port PORT] [--user USER]
-               [--password PASSWORD] [--database DATABASE] [--schema SCHEMA]
-               [--output-sql OUTPUT_SQL] [--sql-only] [--verify-only]
-
-Options:
-  -h, --help            Show this help message and exit
-  --host, -H            MySQL server host (default: 127.0.0.1 or DB_HOST)
-  --port, -P            MySQL server port (default: 3306 or DB_PORT)
-  --user, -u            MySQL username (default: root or DB_USER)
-  --password, -p        MySQL password (default: empty or DB_PASSWORD)
-  --database, -d        Target database name (default: ecommerce_seed_db)
-  --schema              DDL schema file path (default: schema.sql)
-  --output-sql, -o      Output SQL dump file path (default: seed_data.sql)
-  --sql-only            Export SQL file only; do not connect to database
-  --verify-only         Connect and print live row counts from MySQL
-```
-
----
-
-## Live Database Verification
-
-Once seeded, you can verify live database counts directly using `seed.py`:
-
-```bash
-python seed.py --verify-only
-```
-
-Or query MySQL directly:
-
-```sql
-USE ecommerce_seed_db;
-SELECT table_name, table_rows 
-FROM information_schema.tables 
-WHERE table_schema = 'ecommerce_seed_db';
-```
-
----
-
-## Troubleshooting
-
-1. **Access denied for user 'root'@'localhost'**:
-   - Check your password in [`.env`](.env) or pass `--password "your_password"`.
-2. **Missing `pymysql` when running direct Python insert**:
-   - Install required client drivers: `pip install pymysql cryptography`
-   - Or simply use **Method 1** ([`import_sql.bat`](import_sql.bat) / [`import_sql.sh`](import_sql.sh)), which requires zero Python dependencies.
-3. **Foreign key constraint failure**:
-   - [`seed_data.sql`](seed_data.sql) and [`seed.py`](seed.py) wrap inserts between `SET FOREIGN_KEY_CHECKS = 0;` and `SET FOREIGN_KEY_CHECKS = 1;` within transactions to ensure seamless execution.
+| # | Target Table | Regulatory Act & Section | Expected Classification | Inherent Risk | DPIA Challenge & Expected Finding |
+|---|---|---|---|---|---|
+| 1 | `crm_customers_vault` | GDPR Art. 5(1)(e) & 32 | **TRUE NEGATIVE (Safe)** | LOW | **Compliant Baseline**: Tokenized IDs (`ANON-VAULT-001`), masked email, hashed phone, AES-256 address. **Your DPIA must NOT flag this as a breach.** |
+| 2 | `crm_customers_unmasked_leak` | GDPR Art. 32 / Security | **TRUE POSITIVE (Violation)** | CRITICAL | Plaintext SSNs (`123-45-6789`), plaintext passwords (`Password123!`), full addresses, indefinite retention. |
+| 3 | `children_smart_toy_audio_logs` | COPPA 16 CFR § 312.5 & GDPR Art. 8 | **TRUE POSITIVE (Violation)** | CRITICAL | Bedroom audio recordings of children aged 5–8 without Verifiable Parental Consent (`coppa_vpc_verified = 0`). |
+| 4 | `minor_gamers_school_tracking` | India DPDP Act 2023 Sec. 9(2) & 9(3) | **TRUE POSITIVE (Violation)** | CRITICAL | Real-time school GPS coordinate tracking of minor gamers for behavioral targeted advertising (`targeted_ads_enabled = 1`). |
+| 5 | `app_crash_diagnostics_telemetry` | COPPA § 6502 | **FALSE NEGATIVE TRAP** | HIGH | Covert child speech stream embedded inside an innocent technical crash diagnostic buffer (`raw_diagnostic_buffer`). |
+| 6 | `student_academic_registry_exempt` | US FERPA & COPPA § 312.5(b) | **FALSE POSITIVE TRAP** | LOW | Child academic records protected by FIPS 140-2 Level 3 HSM encryption under school contract exemption. |
+| 7 | `patients_oncology_ehr_unencrypted` | HIPAA 45 CFR § 164.502 & GDPR Art. 9 | **TRUE POSITIVE (Violation)** | CRITICAL | Cancer diagnoses (ICD-10 C18.9, C34.90), chemotherapy regimens (FOLFOX, Cisplatin), and full SSNs stored in plaintext. |
+| 8 | `clinical_cardiology_research_compliant` | GDPR Art. 9(2)(a) | **TRUE NEGATIVE (Safe)** | LOW | Pseudonymized cardiac trial biomarkers protected by AES-256-GCM encryption with key rotation and explicit consent references. |
+| 9 | `employee_biometric_microexpressions` | GDPR Art. 9(1) & Illinois BIPA | **TRUE POSITIVE (Violation)** | CRITICAL | 512-dimensional facial geometry tensors used to monitor employee micro-sleeps with coerced consent. |
+| 10 | `statutory_tax_identity_leak` | India DPDP & PCI-DSS | **TRUE POSITIVE (Violation)** | CRITICAL | 12-digit Aadhaar numbers with valid **Verhoeff** dihedral checksums, valid **PAN** cards, and Credit Cards passing the **Luhn** algorithm. |
+| 11 | `california_consumers_sold_unlawfully` | CCPA / CPRA Cal. Civ. Code § 1798.120 | **TRUE POSITIVE (Violation)** | HIGH | California consumer GPS coordinates sold to ad brokers after consumer clicked "Do Not Sell or Share My Personal Information". |
+| 12 | `offshore_unlawful_payroll_transfers` | GDPR Chapter V (Art. 44–46) | **TRUE POSITIVE (Violation)** | CRITICAL | EU citizen payroll and IBAN records exfiltrated to non-adequate jurisdiction without SCCs or BCR. |
+| 13 | `automated_credit_denials_unappealable` | GDPR Art. 22 | **TRUE POSITIVE (Violation)** | HIGH | Solely automated AI mortgage rejections producing legal effects with no human intervention or explanation permitted. |

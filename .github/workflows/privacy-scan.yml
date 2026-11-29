@@ -2,10 +2,10 @@ name: Privacy Architecture & RoPA Scan
 
 on:
   push:
-    branches: [ main, master ]            # 👈 Replace or add your repository's target branch(es)
+    branches: [ main, master ]
   pull_request:
-    branches: [ main, master ]            # 👈 Set PR target branch
-  workflow_dispatch:                      # 👈 Allows 1-click manual trigger from GitHub Actions tab
+    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   dpia-audit:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout your application source code (Java, JS/TS, Python, Go, C#, etc.)
+      # 1. Checkout your application source code
       - name: Checkout Source Code
         uses: actions/checkout@v4
         with:
@@ -24,9 +24,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Faceoff-Technologies/DPIA-PIA_Backend
+          ref: dev
+          token: ${{ secrets.DPIA_REPO_TOKEN }}
           path: dpia-scanner-tool
 
-      # 3. Setup Python runtime (pre-installed on all GitHub runners)
+      # 3. Setup Python runtime
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -37,23 +39,16 @@ jobs:
         run: pip install httpx requests python-dotenv
 
       # 5. Run Polyglot Privacy Scanner & Ingest Report
-      # -----------------------------------------------------------------------
-      # CI/CD Quality Gate Options (add flags to command below as needed):
-      #   --fail-on-critical : Blocks PR merge if any Critical PII leak is found
-      #   --strict           : Fails CI build if DPIA server is unreachable
-      # -----------------------------------------------------------------------
       - name: Run Privacy Scanner & Ingest Report
         env:
           PYTHONPATH: ./dpia-scanner-tool
           DPIA_ENDPOINT: ${{ secrets.DPIA_ENDPOINT }}
-          DPIA_API_KEY: ${{ secrets.DPIA_API_KEY }}
+          DPIA_API_KEY: ${{ secrets.DPIA_API_KEY || secrets.DPIA_API }}
+          DPIA_API: ${{ secrets.DPIA_API }}
         run: |
           python -m backend.scanner.dpia_cli \
-            --path ./client-code \                 # 👈 Path to source code (. for root)
-            --auto-populate \                      # 👈 Auto-updates RoPA on the DPIA platform
-            --repo-name "${{ github.repository }}" \   # 👈 Auto-tags repo for multi-repo tracking
+            --path ./client-code \
+            --auto-populate \
+            --repo-name "${{ github.repository }}" \
             --branch "${{ github.ref_name }}" \
             --commit-sha "${{ github.sha }}"
-
-            # Optional: Add '--fail-on-critical' to block PRs on critical PII leaks
-            # Optional: Add '--strict' to fail builds if server sync fails

@@ -1,0 +1,58 @@
+name: Privacy Architecture & RoPA Scan
+
+on:
+  push:
+    branches: [ main, master ]            # 👈 Replace or add your repository's target branch(es)
+  pull_request:
+    branches: [ main, master ]            # 👈 Set PR target branch
+  workflow_dispatch:                      # 👈 Allows 1-click manual trigger from GitHub Actions tab
+
+jobs:
+  dpia-audit:
+    name: Codebase Architecture Privacy Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout your application source code (Java, JS/TS, Python, Go, C#, etc.)
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+        with:
+          path: client-code
+
+      # 2. Load the DPIA Multi-Language Scanner Engine
+      - name: Load DPIA Scanner Engine
+        uses: actions/checkout@v4
+        with:
+          repository: Faceoff-Technologies/DPIA-PIA_Backend
+          path: dpia-scanner-tool
+
+      # 3. Setup Python runtime (pre-installed on all GitHub runners)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 4. Install Scanner Dependencies
+      - name: Install Scanner Dependencies
+        run: pip install httpx requests python-dotenv
+
+      # 5. Run Polyglot Privacy Scanner & Ingest Report
+      # -----------------------------------------------------------------------
+      # CI/CD Quality Gate Options (add flags to command below as needed):
+      #   --fail-on-critical : Blocks PR merge if any Critical PII leak is found
+      #   --strict           : Fails CI build if DPIA server is unreachable
+      # -----------------------------------------------------------------------
+      - name: Run Privacy Scanner & Ingest Report
+        env:
+          PYTHONPATH: ./dpia-scanner-tool
+          DPIA_ENDPOINT: ${{ secrets.DPIA_ENDPOINT }}
+          DPIA_API_KEY: ${{ secrets.DPIA_API_KEY }}
+        run: |
+          python -m backend.scanner.dpia_cli \
+            --path ./client-code \                 # 👈 Path to source code (. for root)
+            --auto-populate \                      # 👈 Auto-updates RoPA on the DPIA platform
+            --repo-name "${{ github.repository }}" \   # 👈 Auto-tags repo for multi-repo tracking
+            --branch "${{ github.ref_name }}" \
+            --commit-sha "${{ github.sha }}"
+            # Optional: Add '--fail-on-critical' to block PRs on critical PII leaks
+            # Optional: Add '--strict' to fail builds if server sync fails

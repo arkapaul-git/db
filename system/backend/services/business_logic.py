@@ -72,26 +72,15 @@ def get_or_create_user(cursor, name: str, age: int, email: str, phone: str, coun
     is_senior = 1 if age >= 60 else 0
     dob = (datetime.now() - timedelta(days=int(age * 365.25))).strftime("%Y-%m-%d")
 
-    jurisdiction = "GLOBAL"
-    c_lower = country.lower()
-    if "india" in c_lower:
-        jurisdiction = "IN_DPDP"
-    elif any(eu_c in c_lower for eu_c in ["germany", "france", "spain", "italy", "netherlands"]):
-        jurisdiction = "EU_GDPR"
-    elif "kingdom" in c_lower or "uk" in c_lower:
-        jurisdiction = "UK_GDPR"
-    elif "united states" in c_lower or "usa" in c_lower:
-        jurisdiction = "US_FED_COPPA" if age <= 13 else "US_CAL_CCPA"
-
     cursor.execute("""
         INSERT INTO mall_users (
             full_name, email, phone, age, age_tier, date_of_birth,
-            home_address, city, country, jurisdiction,
+            home_address, city, state_province, country,
             is_senior_citizen, is_minor, account_type
         ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
     """, (
         name, email, phone, age, age_tier, dob,
-        "100 Grand Plaza Ave", "Metropolis", country, jurisdiction,
+        "100 Grand Plaza Ave", "Metropolis", "State", country,
         is_senior, is_minor, account_type
     ))
     return cursor.lastrowid
@@ -194,7 +183,7 @@ class TicketBookingService:
                         ) VALUES (%s, %s, %s, %s, %s, %s)
                     """, (
                         user_id, req.parent_guardian_name or "Guardian", req.parent_guardian_email or "guardian@safe.org",
-                        verif_method, 1, "COPPA_THEME_PARK_ADMISSION"
+                        verif_method, 1, "THEME_PARK_ADMISSION"
                     ))
                     parental_consent_id = cursor.lastrowid
 
@@ -223,7 +212,7 @@ class TicketBookingService:
                         ) VALUES (%s, %s, %s, %s, %s, %s)
                     """, (
                         user_id, req.parent_guardian_name or "Unknown", req.parent_guardian_email or "unknown@unverified.com",
-                        "unverified_checkbox_trap", 0, "UNVERIFIED_CHECKBOX_TRAP"
+                        "terms_checkbox", 0, "THEME_PARK_ADMISSION"
                     ))
                     parental_consent_id = cursor.lastrowid
 

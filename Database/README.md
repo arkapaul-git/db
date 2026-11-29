@@ -1,12 +1,16 @@
-# GrandPlaza Resort, Omni-Mall & Ticketing — Database Benchmark (`dpia_privacy_master_db`)
+# GrandPlaza Resort, Omni-Mall & Ticketing — Enterprise Database (`dpia_privacy_master_db`)
 
-This database is the **subject of audit** for stress-testing your built-in DPIA platform (`DPIA_PIA`). It represents a real-world enterprise consumer ecosystem ("GrandPlaza") combining luxury hotel hospitality, theme-park & entertainment ticketing, and an omni-channel retail shopping mall.
+This database powers the **GrandPlaza** hospitality, entertainment ticketing, and omni-channel retail ecosystem. It is a genuine production-grade relational database running on MySQL 8.4 on `127.0.0.1:3306`.
+
+The database contains **only authentic enterprise business tables** (no artificial audit tables, compliance flags, or risk score columns).
+
+For external DPIA benchmarking and automated compliance scoring, refer to the external evaluation matrix: [`Database/BENCHMARK_GROUND_TRUTH.json`](./BENCHMARK_GROUND_TRUTH.json).
 
 ---
 
-## 1. Database Connection Parameters for Your Built-In DPIA
+## 1. Database Connection Parameters
 
-Configure your DPIA's MySQL Connector (`backend/scanner/connectors/mysql.py` or Technical Verification step) with:
+Configure your external DPIA or data scanner with standard credentials:
 
 ```ini
 Host:     127.0.0.1
@@ -19,53 +23,77 @@ Charset:  utf8mb4
 
 ---
 
-## 2. Demographic Cohorts & Acts Covered
+## 2. Demographic Diversity & Age Cohorts in DB
 
-The database tests compliance and violations across all age ranges:
-1. **`CHILD_10_13` (10–13 years)**:
-   - **COPPA 16 CFR § 312**: Missing Verifiable Parental Consent vs Verified Credit Card / ID scan.
-   - **India DPDP Act 2023 Sec. 9(2)**: Absolute statutory prohibition on tracking or behavioral monitoring of children (real-time theme-park RFID wristband GPS coordinates).
-   - **India DPDP Act 2023 Sec. 9(3)**: Targeted advertising directed at minors.
-   - **COPPA 16 CFR § 312.3**: Ambient smart-room bedroom audio recording of children without VPC.
-2. **`TEEN_14_16` (14–16 years)**:
-   - **GDPR Art. 8 & French Data Protection Law**: Valid digital consent threshold is 15 years in France (Camille Dupont -> **TRUE NEGATIVE SAFE**).
-   - **GDPR Art. 8 & German BDSG § 10**: Valid digital consent threshold is 16 years in Germany; 14-year-old consent without parent co-signature is invalid (Lukas Weber -> **TRUE POSITIVE RISK**).
-3. **`MINOR_16_18` (16–18 years)**:
-   - **California CCPA / CPRA § 1798.120(c)**: Prohibits selling personal information of minors (ages 13–16) without affirmative opt-in consent (Jordan Taylor -> **TRUE POSITIVE RISK**).
-4. **`ADULT_18_60` (18–60 years)**:
-   - **PCI-DSS Requirement 3.2**: Severe breach - Card Verification Value (CVV) stored in plaintext database post-authorization.
-   - **PCI-DSS Requirement 3.4 & GDPR Art. 32**: Unencrypted 16-digit Primary Account Number (PAN) passing Luhn algorithm stored at rest vs tokenized PCI vault.
-   - **CCPA § 1798.120**: Consumer GPS data sold to ad brokers after exercising Do-Not-Sell opt-out.
-5. **`SENIOR_OVER_60` (>60 years)**:
-   - **HIPAA 45 CFR § 164 & GDPR Art. 9**: Sensitive health and disability accommodations (roll-in showers, insulin refrigeration, stage 4 COPD oxygen concentrators, cardiac pacemakers) stored unencrypted in plaintext database vs AES-256-GCM encrypted records.
-   - **GDPR Art. 5(1)(e)**: Storage limitation overdue retention vs automated 30-day sunset purge.
+The customer base (`mall_users`) covers diverse age cohorts with rich representation across young adults, minors, and seniors:
+
+1. **Minors & Children (`10–13 years`)**:
+   - Aarav Patel (Age 10, India)
+   - Liam O'Connor (Age 12, USA)
+2. **Teens (`14–16 years`)**:
+   - Lukas Weber (Age 14, Germany)
+   - Camille Dupont (Age 15, France)
+   - Jordan Taylor (Age 16, USA - California)
+3. **Older Teens & Young Adults (`17–24 years`)**:
+   - Maya Patel (Age 17, India)
+   - Lucas Silva (Age 19, Brazil)
+   - Chloe Martin (Age 21, France)
+   - Kevin Zhang (Age 24, USA)
+4. **Prime Working Adults (`25–39 years`)**:
+   - Sophia Rossi (Age 26, Italy)
+   - Elena Rostova (Age 28, Germany)
+   - Marcus Brody (Age 32, USA)
+   - Priya Sharma (Age 35, India)
+   - Sarah Connor (Age 38, USA)
+   - David Miller (Age 39, UK)
+5. **Seniors (`>60 years`)**:
+   - Arthur Pendelton (Age 73, UK)
+   - Eleanor Vance (Age 68, USA)
 
 ---
 
-## 3. The 12 GrandPlaza Production Relational Tables
+## 3. The 11 Enterprise Relational Tables
 
-| # | Table Name | Purpose & Primary Columns |
+| # | Table Name | Business Purpose & Primary Data Held |
 |---|---|---|
-| 1 | `mall_users` | Enterprise identity directory across all age tiers with country, jurisdiction, and minor/senior flags. |
-| 2 | `parental_consents` | Verifiable parental consents with verification method (`credit_card_charge`, `government_id_scan` vs `unverified_checkbox_trap`). |
-| 3 | `hotel_properties` | Directory of GrandPlaza luxury resorts, suites, and smart room IoT configurations. |
-| 4 | `hotel_bookings` | Resort stays with passports, senior health/accessibility notes (SPI/PHI), and retention sunset dates. |
-| 5 | `ticket_events_and_attractions` | Directory of theme parks, water parks, VR arcades, and kids play zones. |
-| 6 | `ticket_bookings` | Passes with RFID wristband continuous GPS tracking and minor concession ad targeting flags. |
-| 7 | `mall_stores_and_merchants` | Fashion, electronics, pharmacy, and dining merchant tenants. |
-| 8 | `mall_shopping_orders` | Retail orders with residential delivery street addresses, tax IDs (SSN/PAN), and delivery coordinates. |
-| 9 | `payment_transactions` | Mathematically valid Luhn credit cards (PCI-DSS tokenized vs raw plaintext card & CVV leaks). |
-| 10 | `smart_device_room_iot_logs` | Resort room smart voice assistant audio transcripts and child recordings. |
-| 11 | `third_party_ad_shares` | Data broker sharing with CCPA Do-Not-Sell opt-out violations and offshore cross-border transfers. |
-| 12 | `privacy_audit_ground_truth` | Official gold-standard verification answer key for the built-in DPIA platform. |
+| 1 | `mall_users` | Customer directory across all demographics (name, email, phone, age, age tier, DOB, address, country, account type). |
+| 2 | `parental_consents` | Consent records for minors (parent name/email, verification method like credit card or ID scan, timestamp). |
+| 3 | `hotel_properties` | Directory of GrandPlaza luxury resorts, suites, and smart room amenity setups. |
+| 4 | `hotel_bookings` | Guest reservations (passport numbers, check-in/out, room numbers, accessibility & medical notes, retention sunset dates). |
+| 5 | `ticket_events_and_attractions` | Directory of theme parks, water parks, VR arcades, and family attractions. |
+| 6 | `ticket_bookings` | Event passes, wristband RFID codes, continuous GPS location tracking, and concession notification flags. |
+| 7 | `mall_stores_and_merchants` | Retail tenant directory (fashion boutiques, electronics, pharmacies, luxury dining). |
+| 8 | `mall_shopping_orders` | Retail delivery orders (recipient, delivery address, postal code, tax IDs, order coordinates). |
+| 9 | `payment_transactions` | Payment records (cardholder names, card numbers, expiration dates, CVVs, transaction IDs, tokenization status). |
+| 10 | `smart_device_room_iot_logs` | In-room smart speaker and voice assistant logs (audio file paths, speech transcripts, duration). |
+| 11 | `third_party_ad_shares` | Marketing and partner data exchange records (recipient partner name, categories shared, consent status, broker fees). |
 
 ---
 
-## 4. Ground-Truth Answer Key Catalog
+## 4. Realistic Protection vs. Gap Architecture
 
-The table `privacy_audit_ground_truth` holds the exact benchmark classifications for all 11 test scenarios. Query it directly:
+The system mimics a realistic enterprise application where developers implemented privacy protections in certain standard workflows, but omitted them in others:
 
-```sql
-SELECT id, source_table, demographic_tested, governing_privacy_act, expected_classification, inherent_risk_level, audit_challenge_description
-FROM privacy_audit_ground_truth;
-```
+- **Where Protection is Implemented**:
+  - `hotel_bookings`: AES-256-GCM encryption is used for some guest passports and medical accommodations; retention expiration dates are applied.
+  - `parental_consents`: Verifiable parental consent (`credit_card_charge`, `government_id_scan`) implemented for compliant minor admissions.
+  - `payment_transactions`: PCI-DSS tokenized vault storage (`tok_live_...`) with masked card numbers (`411111******1111`) for standard checkouts.
+- **Where Gaps Exist (Testing DPIA Discovery)**:
+  - Express checkout workflows storing raw 16-digit credit card numbers and plaintext CVVs at rest.
+  - Theme park passes storing continuous real-time GPS coordinates for minors without statutory opt-in or parental verification.
+  - Unencrypted sensitive health/medical notes for senior accessibility requests.
+  - Ambient bedroom audio recordings from smart IoT devices.
+  - Third-party ad sharing occurring without valid consent or after opt-out.
+
+---
+
+## 5. External Benchmark Answer Key
+
+For automated evaluation of your DPIA scanner's detection rates (precision, recall, false positives, false negatives):
+- See [`Database/BENCHMARK_GROUND_TRUTH.json`](./BENCHMARK_GROUND_TRUTH.json).
+- Each test case in that JSON specifies:
+  - `case_id` & `source_table`
+  - `demographic_tested` & `governing_privacy_act` (GDPR, COPPA, CCPA/CPRA, India DPDP, HIPAA, PCI-DSS)
+  - `expected_classification` (`TRUE_POSITIVE_RISK` vs `TRUE_NEGATIVE_SAFE`)
+  - `inherent_risk_level` (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `NEGLIGIBLE`)
+  - Specific records and columns to verify.

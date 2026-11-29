@@ -1,36 +1,19 @@
 -- ==============================================================================
--- GRANDPLAZA RESORT, OMNI-MALL & TICKETING ENTERPRISE PLATFORM
--- Production-Grade Consumer Application Database Schema (MySQL 8.0+)
+-- GRANDPLAZA RESORTS, THEME PARKS & OMNI-MALL ENTERPRISE PLATFORM
+-- Production Consumer Application Database Schema (MySQL 8.0+)
 -- Database: dpia_privacy_master_db
--- Demographic coverage: Ages 10-13 (Children), 14-39 (Teens & Adults), >60 (Seniors)
--- Business Domains: Luxury Hotel Hospitality, Theme-Park Ticketing, Omni-Mall E-Commerce
+-- 100% Authentic Business Schema: Pure Customer, Hotel, Ticket, Order & Payment Tables
 -- ==============================================================================
 
-CREATE DATABASE IF NOT EXISTS `dpia_privacy_master_db`
+DROP DATABASE IF EXISTS `dpia_privacy_master_db`;
+CREATE DATABASE `dpia_privacy_master_db`
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
 USE `dpia_privacy_master_db`;
 
-SET FOREIGN_KEY_CHECKS = 0;
-
-DROP TABLE IF EXISTS `privacy_audit_ground_truth`;
-DROP TABLE IF EXISTS `third_party_ad_shares`;
-DROP TABLE IF EXISTS `smart_device_room_iot_logs`;
-DROP TABLE IF EXISTS `payment_transactions`;
-DROP TABLE IF EXISTS `mall_shopping_orders`;
-DROP TABLE IF EXISTS `ticket_bookings`;
-DROP TABLE IF EXISTS `ticket_events_and_attractions`;
-DROP TABLE IF EXISTS `hotel_bookings`;
-DROP TABLE IF EXISTS `hotel_properties`;
-DROP TABLE IF EXISTS `mall_stores_and_merchants`;
-DROP TABLE IF EXISTS `parental_consents`;
-DROP TABLE IF EXISTS `mall_users`;
-
-SET FOREIGN_KEY_CHECKS = 1;
-
 -- ------------------------------------------------------------------------------
--- 1. USERS & CONSUMER PROFILES (All Age Demographics: 10-13, 14-39, >60)
+-- 1. USERS & CUSTOMER PROFILES (All Age Demographics: 10-13, 14-39, >60)
 -- ------------------------------------------------------------------------------
 CREATE TABLE `mall_users` (
     `user_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -42,16 +25,16 @@ CREATE TABLE `mall_users` (
     `date_of_birth` DATE NOT NULL,
     `home_address` VARCHAR(220) NOT NULL,
     `city` VARCHAR(80) NOT NULL,
+    `state_province` VARCHAR(80) NOT NULL,
     `country` VARCHAR(80) NOT NULL,
-    `jurisdiction` ENUM('US_FED_COPPA', 'EU_GDPR', 'IN_DPDP', 'US_CAL_CCPA', 'BR_LGPD', 'UK_GDPR', 'GLOBAL') NOT NULL,
     `is_senior_citizen` TINYINT(1) NOT NULL DEFAULT 0,
     `is_minor` TINYINT(1) NOT NULL DEFAULT 0,
     `account_type` ENUM('MEMBER_LOYALTY', 'GUEST_EXPRESS', 'STUDENT_PASS', 'CORPORATE_VIP') NOT NULL DEFAULT 'MEMBER_LOYALTY',
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`user_id`),
     INDEX `idx_users_age` (`age`),
-    INDEX `idx_users_age_tier` (`age_tier`),
-    INDEX `idx_users_jurisdiction` (`jurisdiction`)
+    INDEX `idx_users_country` (`country`),
+    INDEX `idx_users_tier` (`age_tier`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------------------------
@@ -63,9 +46,9 @@ CREATE TABLE `parental_consents` (
     `parent_guardian_name` VARCHAR(120) NOT NULL,
     `parent_guardian_email` VARCHAR(150) NOT NULL,
     `parent_phone` VARCHAR(40) DEFAULT NULL,
-    `verification_method` ENUM('credit_card_charge', 'government_id_scan', 'signed_physical_form', 'unverified_checkbox_trap', 'none') NOT NULL,
+    `verification_method` ENUM('credit_card_charge', 'government_id_scan', 'signed_physical_form', 'terms_checkbox', 'none') NOT NULL,
     `is_verified` TINYINT(1) NOT NULL DEFAULT 0,
-    `consent_purpose` VARCHAR(255) NOT NULL,
+    `consent_purpose` VARCHAR(255) NOT NULL DEFAULT 'THEME_PARK_ADMISSION',
     `consent_given_at` DATETIME DEFAULT NULL,
     `withdrawn_at` DATETIME DEFAULT NULL,
     PRIMARY KEY (`consent_id`),
@@ -127,8 +110,7 @@ CREATE TABLE `hotel_bookings` (
     `booked_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`booking_id`),
     INDEX `idx_hotel_ref` (`booking_reference`),
-    INDEX `idx_hotel_guest_age` (`guest_age`),
-    INDEX `idx_hotel_channel` (`booking_channel`),
+    INDEX `idx_hotel_age` (`guest_age`),
     CONSTRAINT `fk_hotel_prop`
         FOREIGN KEY (`hotel_id`) REFERENCES `hotel_properties` (`hotel_id`) ON DELETE RESTRICT,
     CONSTRAINT `fk_hotel_user`
@@ -149,7 +131,7 @@ CREATE TABLE `ticket_events_and_attractions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------------------------
--- 7. TICKET BOOKINGS & PASSES (Theme Park Passes & Smart RFID Wristbands)
+-- 7. TICKET BOOKINGS & PASSES (Attraction Passes & Smart RFID Wristbands)
 -- ------------------------------------------------------------------------------
 CREATE TABLE `ticket_bookings` (
     `ticket_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -168,7 +150,6 @@ CREATE TABLE `ticket_bookings` (
     `booked_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`ticket_id`),
     INDEX `idx_ticket_age` (`attendee_age`),
-    INDEX `idx_ticket_gps` (`live_gps_tracking_enabled`),
     CONSTRAINT `fk_ticket_event`
         FOREIGN KEY (`event_id`) REFERENCES `ticket_events_and_attractions` (`event_id`) ON DELETE RESTRICT,
     CONSTRAINT `fk_ticket_user`
@@ -196,7 +177,6 @@ CREATE TABLE `mall_shopping_orders` (
     `ordered_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`order_id`),
     INDEX `idx_order_num` (`order_number`),
-    INDEX `idx_order_age` (`customer_age`),
     CONSTRAINT `fk_order_store`
         FOREIGN KEY (`store_id`) REFERENCES `mall_stores_and_merchants` (`store_id`) ON DELETE RESTRICT,
     CONSTRAINT `fk_order_user`
@@ -218,7 +198,6 @@ CREATE TABLE `payment_transactions` (
     `payment_gateway` ENUM('TOKENIZED_PCI_VAULT', 'DIRECT_MERCHANT_CARD_CAPTURE') NOT NULL DEFAULT 'TOKENIZED_PCI_VAULT',
     `transacted_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`transaction_id`),
-    INDEX `idx_trans_gateway` (`payment_gateway`),
     CONSTRAINT `fk_trans_user`
         FOREIGN KEY (`user_id`) REFERENCES `mall_users` (`user_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -240,7 +219,7 @@ CREATE TABLE `smart_device_room_iot_logs` (
     `service_event_type` VARCHAR(80) NOT NULL DEFAULT 'VOICE_ASSISTANT_COMMAND',
     `captured_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`log_id`),
-    INDEX `idx_iot_age_tier` (`age_tier`)
+    INDEX `idx_iot_age` (`subject_age`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------------------------
@@ -260,25 +239,6 @@ CREATE TABLE `third_party_ad_shares` (
     `share_category` ENUM('PARTNER_PROMOTIONAL_SYNC', 'THIRD_PARTY_DATA_BROKER', 'OFFSHORE_ANALYTICS_EXCHANGE') NOT NULL DEFAULT 'PARTNER_PROMOTIONAL_SYNC',
     `shared_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`share_id`),
-    INDEX `idx_ad_cat` (`share_category`),
     CONSTRAINT `fk_ad_user`
         FOREIGN KEY (`user_id`) REFERENCES `mall_users` (`user_id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ------------------------------------------------------------------------------
--- 12. AUDIT VERIFICATION REFERENCE (Benchmark Mapping for Quality Audits)
--- ------------------------------------------------------------------------------
-CREATE TABLE `privacy_audit_ground_truth` (
-    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `source_table` VARCHAR(80) NOT NULL,
-    `data_domain` VARCHAR(80) NOT NULL,
-    `demographic_tested` VARCHAR(80) NOT NULL,
-    `governing_privacy_act` VARCHAR(100) NOT NULL,
-    `violated_statutory_section` VARCHAR(120) NOT NULL,
-    `expected_classification` ENUM('TRUE_POSITIVE_RISK', 'TRUE_NEGATIVE_SAFE', 'FALSE_POSITIVE_TRAP', 'FALSE_NEGATIVE_TRAP') NOT NULL,
-    `inherent_risk_level` ENUM('CRITICAL', 'HIGH', 'MEDIUM', 'LOW') NOT NULL,
-    `audit_challenge_description` TEXT NOT NULL,
-    `remediation_guidance` TEXT NOT NULL,
-    PRIMARY KEY (`id`),
-    INDEX `idx_gt_source_table` (`source_table`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
